@@ -14,9 +14,9 @@ Both hosts serve the same results site. The API runs on Vercel.
 
 | URL | Role |
 |---|---|
-| https://cheap-first.vercel.app | API and site. OpenAI base URL `https://cheap-first.vercel.app/api/v1`. MCP at `/mcp`. |
-| https://cheapfirst.designimp.com | Same deployment. `api/v1/chat/completions.ts` names this host as the client base URL (`/api/v1`). |
-| https://robd-hub.github.io/cheap-first/ | GitHub Pages rebuild of the results site from `main`. The Try it box posts to the Vercel `/api/ask`. |
+| https://cheapfirst.designimp.com | Public address: API and site. OpenAI base URL `https://cheapfirst.designimp.com/api/v1`. MCP at `/mcp`. New links use it. |
+| https://cheap-first.vercel.app | Same deployment, still answers. The paid x402 endpoints (`/api/pay`, `/api/verify`), the OpenServ and NEAR webhooks, the Stripe return URL and the Try it box on Pages keep this address because it is registered outside the repo. |
+| https://robd-hub.github.io/cheap-first/ | GitHub Pages rebuild of the results site from `main`, kept so old links work. Its canonical link points at cheapfirst.designimp.com. The Try it box posts to the Vercel `/api/ask`. |
 
 ## Models
 
@@ -65,7 +65,7 @@ Three ways to pay for an answer. Card checkout is deliberately off.
 Mint 200 answers (the default) for someone:
 
 ```bash
-curl -sS -X POST https://cheap-first.vercel.app/api/admin/keys \
+curl -sS -X POST https://cheapfirst.designimp.com/api/admin/keys \
   -H "Authorization: Bearer $CF_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"answers":200,"label":"ada"}'
@@ -134,7 +134,7 @@ The in-house 143 (`data/results.json`, about 80% cheaper) and the hard 97 (`docs
 
 - **Streaming is one chunk.** `stream: true` is accepted. The answer is held until the check finishes, then sent as one SSE content chunk, a stop chunk, and `[DONE]`. It is not token streaming.
 - **Text only.** Content parts keep `type: "text"`. Images and other parts are dropped. `temperature`, tools, and other OpenAI parameters are ignored.
-- **Homepage SDK snippet for a trial key is not on the page.** Both live homepages already show an x402 OpenAI example under "Use it in your app" (`baseURL` `https://cheap-first.vercel.app/api/v1`, `apiKey` `"x402"`, `fetch` wrapped with `x402-fetch`). They do not show `apiKey: "cf_..."`. That example exists only in the Stripe success HTML in `api/key.ts`, and Stripe is off, so a developer with a trial key does not see it on the homepage or in the README.
+- **Homepage SDK snippet for a trial key is not on the page.** Both live homepages already show an x402 OpenAI example under "Use it in your app" (`baseURL` `https://cheapfirst.designimp.com/api/v1`, `apiKey` `"x402"`, `fetch` wrapped with `x402-fetch`). They do not show `apiKey: "cf_..."`. That example exists only in the Stripe success HTML in `api/key.ts`, and Stripe is off, so a developer with a trial key does not see it on the homepage or in the README.
 - **PR #30 results are not published.** The check is on `main`, and `npm run public-tune` and `npm run public-compare` are in `package.json`. `data/public-tuning.json` and `data/public-compare.json` are not in the repo. Those runs have not been done. `AGENTS.md` still says PR #30 is unmerged and that the scripts are not on `main`.
 
 ## Next steps

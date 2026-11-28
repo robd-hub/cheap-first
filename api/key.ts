@@ -9,7 +9,7 @@
  * here after a card payment (see src/stripe.ts). Card payments stay off until
  * that is configured. Creating a trial key does not turn Stripe on.
  *
- *   curl -sS -X POST https://cheap-first.vercel.app/api/admin/keys \
+ *   curl -sS -X POST https://cheapfirst.designimp.com/api/admin/keys \
  *     -H "Authorization: Bearer $CF_ADMIN_TOKEN" \
  *     -H "Content-Type: application/json" \
  *     -d '{"answers":200,"label":"ada"}'
@@ -61,7 +61,7 @@ export async function GET(request: Request): Promise<Response> {
 <pre class="key">${esc(key)}</pre>
 <p>Use it as your API key with any OpenAI-style client:</p>
 <pre>const client = new OpenAI({
-  baseURL: "https://cheap-first.vercel.app/api/v1",
+  baseURL: "https://cheapfirst.designimp.com/api/v1",
   apiKey: "${esc(key)}",
 });</pre>
 <p>Or send <code>Authorization: Bearer ${esc(key.slice(0, 8))}…</code> to <code>/api/pay</code>. Check what's left at <code>GET /api/key</code> with the same header.</p>`,

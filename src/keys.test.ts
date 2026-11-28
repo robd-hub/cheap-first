@@ -44,7 +44,7 @@ function restoreEnv(): void {
   }
 }
 
-const CHAT = "https://cheap-first.vercel.app/api/v1/chat/completions";
+const CHAT = "https://cheapfirst.designimp.com/api/v1/chat/completions";
 
 function chatRequest(headers: Record<string, string> = {}, body: unknown = { messages: [{ role: "user", content: "Hi" }] }): Request {
   return new Request(CHAT, {
@@ -231,7 +231,7 @@ describe("trial keys", { concurrency: false }, () => {
     assert.ok(Number(limited.retryAfter) > 0);
     assert.equal(await creditsLeft(key), 2);
 
-    const balance = await read(await keyBalance(new Request("https://cheap-first.vercel.app/api/key", { headers: { Authorization: `Bearer ${key}` } })));
+    const balance = await read(await keyBalance(new Request("https://cheapfirst.designimp.com/api/key", { headers: { Authorization: `Bearer ${key}` } })));
     assert.equal(balance.status, 200);
     assert.equal(balance.body.creditsLeft, 2);
     assert.equal(balance.body.kind, "trial");
@@ -257,23 +257,23 @@ describe("trial keys", { concurrency: false }, () => {
 
   test("the admin endpoint mints a trial key only with CF_ADMIN_TOKEN", async () => {
     setEnv("CF_ADMIN_TOKEN", undefined);
-    const off = await read(await issueTrial(new Request("https://cheap-first.vercel.app/api/admin/keys", { method: "POST", body: "{}" })));
+    const off = await read(await issueTrial(new Request("https://cheapfirst.designimp.com/api/admin/keys", { method: "POST", body: "{}" })));
     assert.equal(off.status, 503);
     assert.match(String(off.body.error), /CF_ADMIN_TOKEN/);
 
     setEnv("CF_ADMIN_TOKEN", "admin-secret-value");
     assert.equal(adminTokenMatches("admin-secret-value"), true);
     assert.equal(adminTokenMatches("other-secret-value"), false);
-    const missing = await read(await issueTrial(new Request("https://cheap-first.vercel.app/api/admin/keys", { method: "POST", body: "{}" })));
+    const missing = await read(await issueTrial(new Request("https://cheapfirst.designimp.com/api/admin/keys", { method: "POST", body: "{}" })));
     assert.equal(missing.status, 401);
-    const wrong = await read(await issueTrial(new Request("https://cheap-first.vercel.app/api/admin/keys", {
+    const wrong = await read(await issueTrial(new Request("https://cheapfirst.designimp.com/api/admin/keys", {
       method: "POST",
       headers: { Authorization: "Bearer wrong-token" },
       body: "{}",
     })));
     assert.equal(wrong.status, 401);
 
-    const bad = await read(await issueTrial(new Request("https://cheap-first.vercel.app/api/admin/keys", {
+    const bad = await read(await issueTrial(new Request("https://cheapfirst.designimp.com/api/admin/keys", {
       method: "POST",
       headers: { Authorization: "Bearer admin-secret-value", "Content-Type": "application/json" },
       body: JSON.stringify({ answers: 0 }),
@@ -281,7 +281,7 @@ describe("trial keys", { concurrency: false }, () => {
     assert.equal(bad.status, 400);
 
     setEnv("CF_TRIAL_ANSWERS", "15");
-    const made = await read(await issueTrial(new Request("https://cheap-first.vercel.app/api/admin/keys", {
+    const made = await read(await issueTrial(new Request("https://cheapfirst.designimp.com/api/admin/keys", {
       method: "POST",
       headers: { Authorization: "Bearer admin-secret-value", "Content-Type": "application/json", "X-Admin-Token": "admin-secret-value" },
       body: JSON.stringify({ label: "ada" }),
@@ -295,7 +295,7 @@ describe("trial keys", { concurrency: false }, () => {
     assert.equal(await creditsLeft(String(made.body.key)), 15);
 
     setKeysAvailableForTests(false);
-    const nostore = await read(await issueTrial(new Request("https://cheap-first.vercel.app/api/admin/keys", {
+    const nostore = await read(await issueTrial(new Request("https://cheapfirst.designimp.com/api/admin/keys", {
       method: "POST",
       headers: { Authorization: "Bearer admin-secret-value" },
       body: "{}",

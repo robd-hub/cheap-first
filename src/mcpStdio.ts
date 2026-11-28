@@ -8,7 +8,7 @@
  * process never calls them.
  *
  *   CHEAP_FIRST_API_KEY   optional prepaid key, sent as Authorization: Bearer cf_...
- *   CHEAP_FIRST_MCP_URL   default https://cheap-first.vercel.app/mcp
+ *   CHEAP_FIRST_MCP_URL   default https://cheapfirst.designimp.com/mcp
  *   CHEAP_FIRST_PAID      set to 1 to ask the server for an x402 challenge
  *
  * Run from a checkout: npm run mcp
@@ -17,7 +17,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { PAID_HEADER, SUPPORTED_PROTOCOL_VERSIONS } from "./mcp.js";
 
-const DEFAULT_URL = "https://cheap-first.vercel.app/mcp";
+const DEFAULT_URL = "https://cheapfirst.designimp.com/mcp";
 
 export function mcpUrl(env: NodeJS.ProcessEnv = process.env): string {
   return (env.CHEAP_FIRST_MCP_URL || DEFAULT_URL).trim().replace(/\/$/, "");

@@ -4,7 +4,7 @@ import { PAID_HEADER } from "./mcp.js";
 import { forwardLine, mcpHeaders, mcpUrl } from "./mcpStdio.js";
 
 test("the bridge defaults to the production MCP endpoint and can point elsewhere", () => {
-  assert.equal(mcpUrl({}), "https://cheap-first.vercel.app/mcp");
+  assert.equal(mcpUrl({}), "https://cheapfirst.designimp.com/mcp");
   assert.equal(mcpUrl({ CHEAP_FIRST_MCP_URL: "http://127.0.0.1:8787/mcp/" }), "http://127.0.0.1:8787/mcp");
 });
 

@@ -7,11 +7,11 @@
     "url": "https://github.com/robd-hub/cheap-first",
     "source": "github"
   },
-  "version": "0.1.1",
-  "websiteUrl": "https://cheap-first.vercel.app",
+  "version": "0.1.2",
+  "websiteUrl": "https://cheapfirst.designimp.com",
   "icons": [
     {
-      "src": "https://cheap-first.vercel.app/icon.png",
+      "src": "https://cheapfirst.designimp.com/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
@@ -21,7 +21,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://cheap-first.vercel.app/mcp",
+      "url": "https://cheapfirst.designimp.com/mcp",
       "headers": [
         {
           "name": "Authorization",

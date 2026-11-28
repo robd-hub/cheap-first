@@ -26,7 +26,7 @@ Speed settings: the cheap model is sent `reasoning_effort` `low` (`CF_CHEAP_REAS
 
 ## MCP
 
-`src/mcp.ts` and `api/mcp.ts` are a stateless Streamable HTTP server, also mounted at `/mcp` (`https://cheap-first.vercel.app/mcp`). Two tools:
+`src/mcp.ts` and `api/mcp.ts` are a stateless Streamable HTTP server, also mounted at `/mcp` (`https://cheapfirst.designimp.com/mcp`). Two tools:
 
 - `ask_cheap_first` takes `question` and an optional `mode` of `strict`, `balanced` (default), or `budget`. It returns `answer`, `escalated`, `checkScore`, `costUsd`, and `savedUsd`.
 - `cheap_first_stats` takes nothing. It returns published benchmark figures from the saved JSON and does not call a model.
@@ -38,7 +38,7 @@ Speed settings: the cheap model is sent `reasoning_effort` `low` (`CF_CHEAP_REAS
 Card payments stay off. Rob mints a free `cf_` key for `/api/v1/chat/completions` with `CF_ADMIN_TOKEN` (and the Upstash pair keys already need):
 
 ```bash
-curl -sS -X POST https://cheap-first.vercel.app/api/admin/keys \
+curl -sS -X POST https://cheapfirst.designimp.com/api/admin/keys \
   -H "Authorization: Bearer $CF_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"answers":200,"label":"ada"}'

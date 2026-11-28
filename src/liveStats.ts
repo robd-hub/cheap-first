@@ -18,8 +18,8 @@ import { loadPublicReport } from "./publicReport.js";
 import { redisPipeline, sharedStoreConfigured } from "./store.js";
 
 export const LIVE_KEY = "cf:live:v1";
-export const STATS_PAGE_URL = "https://cheap-first.vercel.app/stats";
-export const STATS_JSON_URL = "https://cheap-first.vercel.app/api/stats?format=json";
+export const STATS_PAGE_URL = "https://cheapfirst.designimp.com/stats";
+export const STATS_JSON_URL = "https://cheapfirst.designimp.com/api/stats?format=json";
 const NANO = 1_000_000_000;
 
 export const LIVE_SOURCES = ["demo", "pay", "chat", "mcp", "openserv"] as const;

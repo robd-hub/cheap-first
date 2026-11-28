@@ -1,5 +1,5 @@
 /**
- * POST /api/mcp   (also https://cheap-first.vercel.app/mcp)
+ * POST /api/mcp   (also https://cheapfirst.designimp.com/mcp)
  *
  * Streamable HTTP MCP endpoint. Tools:
  *   ask_cheap_first    one question, free within the demo limits, or paid
