@@ -175,7 +175,9 @@ v.addEventListener("input",u);u();})();
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cheap First</title>
 <meta name="description" content="Answer with Dolphin's cheap model first, check with SERV Reasoning, and only pay for a frontier model when the check fails.">
-<meta property="og:title" content="Cheap First: frontier quality at cheap-model prices">
+<meta property="og:title" content="Cheap First: cheap model first, frontier model only when needed">
+<meta property="og:url" content="https://cheapfirst.designimp.com/">
+<link rel="canonical" href="https://cheapfirst.designimp.com/">
 <meta property="og:description" content="${n ? `${saved.toFixed(0)}% cheaper than always using a frontier model, across ${n} questions.` : "Cheap model first, frontier model only when needed."}">
 <meta name="theme-color" content="#06080d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fe3ff'/%3E%3Cstop offset='1' stop-color='%232ef2a4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='%2306080d'%3EC%3C/text%3E%3C/svg%3E">
@@ -382,7 +384,7 @@ import { wrapFetchWithPayment } from "x402-fetch";
 import { privateKeyToAccount } from "viem/accounts";
 
 const client = new OpenAI({
-  baseURL: "https://cheap-first.vercel.app/api/v1", // the one line that changes
+  baseURL: "https://cheapfirst.designimp.com/api/v1", // the one line that changes
   apiKey: "x402", // not used: each answer is paid with x402
   fetch: wrapFetchWithPayment(fetch, privateKeyToAccount(process.env.PRIVATE_KEY)),
 });
@@ -408,7 +410,7 @@ ${mcpSection()}
   body: JSON.stringify({ task, answer: hiredAgentAnswer, criteria: "optional", passMark: 75 }),
 }).then((r) => r.json());
 if (check.verdict === "pass") await payTheAgent(); // { verdict, score, reason, receipt }</pre>
-  <p class="sub" style="margin-top:12px">Not sure which agent to hire? <a href="https://robd-hub.github.io/agent-report-card/trust-check/">Check its grade on Agent Report Card</a> first.</p>
+  <p class="sub" style="margin-top:12px">Not sure which agent to hire? <a href="https://grader.designimp.com/trust-check/">Check its grade on Agent Report Card</a> first.</p>
 </section>
 <section id="calc">
   <p class="eyebrow">Savings calculator</p>
@@ -462,14 +464,14 @@ function mcpSection(): string {
   const cursor = `{
   "mcpServers": {
     "cheap-first": {
-      "url": "https://cheap-first.vercel.app/mcp"
+      "url": "https://cheapfirst.designimp.com/mcp"
     }
   }
 }`;
   const paid = `{
   "mcpServers": {
     "cheap-first": {
-      "url": "https://cheap-first.vercel.app/mcp",
+      "url": "https://cheapfirst.designimp.com/mcp",
       "headers": { "Authorization": "Bearer cf_..." }
     }
   }
@@ -477,7 +479,7 @@ function mcpSection(): string {
   return `<section id="mcp">
   <p class="eyebrow">MCP</p>
   <h2>Give it to Claude, Cursor, or any agent.</h2>
-  <p class="sub">Cheap First is an MCP server at <code>https://cheap-first.vercel.app/mcp</code> (<code>/api/mcp</code> is the same address). <code>ask_cheap_first</code> takes a question and an optional mode (<code>strict</code>, <code>balanced</code>, <code>budget</code>) and returns the answer, whether it escalated, the check score, the cost and the estimated saving. <code>cheap_first_stats</code> returns the benchmark numbers. Free calls use the same limits as the box above. A prepaid key, or $0.005 in USDC on Base with x402, uses the paid API.</p>
+  <p class="sub">Cheap First is an MCP server at <code>https://cheapfirst.designimp.com/mcp</code> (<code>/api/mcp</code> is the same address). <code>ask_cheap_first</code> takes a question and an optional mode (<code>strict</code>, <code>balanced</code>, <code>budget</code>) and returns the answer, whether it escalated, the check score, the cost and the estimated saving. <code>cheap_first_stats</code> returns the benchmark numbers. Free calls use the same limits as the box above. A prepaid key, or $0.005 in USDC on Base with x402, uses the paid API.</p>
   <p class="sub">Cursor reads <code>~/.cursor/mcp.json</code>. Leave the header off for the free demo.</p>
   <pre>${esc(cursor)}</pre>
   <pre style="margin-top:12px">${esc(paid)}</pre>
@@ -486,10 +488,10 @@ function mcpSection(): string {
 </section>`;
 }
 
-const ARC_REPORT = "https://robd-hub.github.io/agent-report-card/agents/cheap-first/";
+const ARC_REPORT = "https://grader.designimp.com/agents/cheap-first/";
 const ARC_DATA = "https://raw.githubusercontent.com/robd-hub/agent-report-card/main/data/results/cheap-first.json";
 /** Agent Report Card's Trust Check for this agent (grade plus advice); the page asks it first, like any agent would before hiring us. */
-const ARC_TRUST = "https://robd-hub.github.io/agent-report-card/trust/cheap-first.json";
+const ARC_TRUST = "https://grader.designimp.com/trust/cheap-first.json";
 interface ArcRun { date: string; score: number; grade: string; provisional?: boolean }
 /** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new Monday grade shows without a redeploy. */
 let arc: ArcRun | null = null;

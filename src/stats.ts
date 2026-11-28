@@ -71,7 +71,7 @@ export interface StatsReport {
   resultsPage: string;
 }
 
-const RESULTS_PAGE = "https://robd-hub.github.io/cheap-first/";
+const RESULTS_PAGE = "https://cheapfirst.designimp.com/";
 
 export function roundTo(n: number, places: number): number {
   const factor = 10 ** places;

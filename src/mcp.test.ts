@@ -15,7 +15,7 @@ function call(method: string, params?: unknown, init: { id?: JsonRpcId; headers?
   const message: Record<string, unknown> = { jsonrpc: "2.0", method };
   if (!init.omitId) message.id = init.id === undefined ? 1 : init.id;
   if (params !== undefined) message.params = params;
-  return new Request(init.url ?? "https://cheap-first.vercel.app/mcp", {
+  return new Request(init.url ?? "https://cheapfirst.designimp.com/mcp", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -92,13 +92,13 @@ test("notifications get 202, and a bad protocol header is rejected", async () =>
 });
 
 test("the transport rejects what the spec says to reject", async () => {
-  assert.equal((await POST(new Request("https://cheap-first.vercel.app/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "{" }))).status, 400);
-  assert.equal((await POST(new Request("https://cheap-first.vercel.app/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "[]" }))).status, 400);
+  assert.equal((await POST(new Request("https://cheapfirst.designimp.com/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "{" }))).status, 400);
+  assert.equal((await POST(new Request("https://cheapfirst.designimp.com/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "[]" }))).status, 400);
   assert.equal((await POST(call("tools/list", undefined, { accept: "text/html" }))).status, 406);
-  assert.equal((await POST(new Request("https://cheap-first.vercel.app/mcp", { method: "POST", headers: { "Content-Type": "text/plain", Accept: "application/json" }, body: "{}" }))).status, 415);
-  const get = await POST(new Request("https://cheap-first.vercel.app/mcp", { method: "GET", headers: { Accept: "text/event-stream" } }));
+  assert.equal((await POST(new Request("https://cheapfirst.designimp.com/mcp", { method: "POST", headers: { "Content-Type": "text/plain", Accept: "application/json" }, body: "{}" }))).status, 415);
+  const get = await POST(new Request("https://cheapfirst.designimp.com/mcp", { method: "GET", headers: { Accept: "text/event-stream" } }));
   assert.equal(get.status, 405);
-  const del = await POST(new Request("https://cheap-first.vercel.app/mcp", { method: "DELETE" }));
+  const del = await POST(new Request("https://cheapfirst.designimp.com/mcp", { method: "DELETE" }));
   assert.equal(del.status, 405);
   const missing = await read(await POST(call("prompts/list")));
   assert.equal(missing.json.error?.code, -32601);
@@ -119,7 +119,7 @@ test("origin checks block DNS rebinding onto a private host only", () => {
   assert.equal(originAllowed(local), false);
   const localOk = new Request("http://localhost:8787/mcp", { headers: { Origin: "http://localhost:3000" } });
   assert.equal(originAllowed(localOk), true);
-  const pub = new Request("https://cheap-first.vercel.app/mcp", { headers: { Origin: "https://example.com" } });
+  const pub = new Request("https://cheapfirst.designimp.com/mcp", { headers: { Origin: "https://example.com" } });
   assert.equal(originAllowed(pub), true);
   assert.equal(originAllowed(new Request("http://127.0.0.1/mcp")), true);
 });
@@ -229,7 +229,7 @@ test("asking for the paid tier without paying is the same 402 as /api/pay, at th
   const body = (await res.json()) as { x402Version: number; accepts: { maxAmountRequired: string }[] };
   assert.equal(body.x402Version, 1);
   assert.equal(body.accepts[0].maxAmountRequired, PRICE_MICRO);
-  assert.equal(wantsPaidTier(new Request("https://cheap-first.vercel.app/mcp")), false);
+  assert.equal(wantsPaidTier(new Request("https://cheapfirst.designimp.com/mcp")), false);
 });
 
 test("a prepaid key is refused by the existing key path when the store is down, and no model is called", async (t) => {
@@ -298,10 +298,10 @@ test("directory metadata lists the headers the server actually reads", () => {
   // The registry refuses a version it already has, so server.json and serverInfo move together.
   assert.equal(server.version, SERVER_VERSION);
   // mcptry and other directories show this icon. The site build copies brand/icon.png to /icon.png.
-  assert.deepEqual(server.icons, [{ src: "https://cheap-first.vercel.app/icon.png", mimeType: "image/png", sizes: ["512x512"] }]);
+  assert.deepEqual(server.icons, [{ src: "https://cheapfirst.designimp.com/icon.png", mimeType: "image/png", sizes: ["512x512"] }]);
   assert.ok(existsSync(new URL("../brand/icon.png", import.meta.url)));
   assert.equal(server.remotes[0]?.type, "streamable-http");
-  assert.equal(server.remotes[0]?.url, "https://cheap-first.vercel.app/mcp");
+  assert.equal(server.remotes[0]?.url, "https://cheapfirst.designimp.com/mcp");
   // X-PAYMENT and PAYMENT-SIGNATURE carry a signed x402 payload, not a value a directory asks the user to type.
   const headers = server.remotes[0]?.headers ?? [];
   assert.deepEqual(
@@ -319,7 +319,7 @@ test("directory metadata lists the headers the server actually reads", () => {
   const client = JSON.parse(readFileSync(new URL("../.mcp.json", import.meta.url), "utf8")) as {
     mcpServers: { "cheap-first": { url: string; headers?: unknown } };
   };
-  assert.deepEqual(client.mcpServers["cheap-first"], { url: "https://cheap-first.vercel.app/mcp" });
+  assert.deepEqual(client.mcpServers["cheap-first"], { url: "https://cheapfirst.designimp.com/mcp" });
 });
 
 test("GitHub Pages posts the Try it box at the production alias", () => {

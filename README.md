@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://robd-hub.github.io/cheap-first/"><b>Live results</b></a> ·
-  <a href="https://cheap-first.vercel.app/#try"><b>Try it</b></a> ·
-  <a href="https://cheap-first.vercel.app/stats"><b>Live stats</b></a> ·
+  <a href="https://cheapfirst.designimp.com/"><b>Live results</b></a> ·
+  <a href="https://cheapfirst.designimp.com/#try"><b>Try it</b></a> ·
+  <a href="https://cheapfirst.designimp.com/stats"><b>Live stats</b></a> ·
   <a href="https://youtu.be/QisYhwqbiME"><b>Demo video</b></a> ·
   <a href="https://x.com/agentreportcard/status/2120458951431159898">X post</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -25,13 +25,13 @@
 <p align="center">
   <img alt="80% cheaper" src="https://img.shields.io/badge/cost-80%25_cheaper-2ef2a4?style=flat-square&labelColor=11151f">
   <img alt="143 questions" src="https://img.shields.io/badge/benchmark-143_questions-4fe3ff?style=flat-square&labelColor=11151f">
-  <a href="https://robd-hub.github.io/agent-report-card/agents/cheap-first/"><img alt="Agent Report Card grade" src="https://robd-hub.github.io/agent-report-card/badge/cheap-first.svg"></a>
+  <a href="https://grader.designimp.com/agents/cheap-first/"><img alt="Agent Report Card grade" src="https://grader.designimp.com/badge/cheap-first.svg"></a>
   <img alt="SERV Hackathon 02" src="https://img.shields.io/badge/SERV_Hackathon_02-Dolphin_track-9b7bff?style=flat-square&labelColor=11151f">
   <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge"><img height="20" src="https://mcprush.com/badge/cheap-first-mcp/score.svg" alt="Cheap First MCP on mcprush" /></a>
 </p>
 
 <p align="center">
-  <a href="https://robd-hub.github.io/cheap-first/"><img src="docs/screenshot.png" alt="The Cheap First results page" width="860"></a>
+  <a href="https://cheapfirst.designimp.com/"><img src="docs/screenshot.png" alt="The Cheap First results page" width="860"></a>
 </p>
 
 ## Why
@@ -160,7 +160,7 @@ it limits questions to 600 characters, 10 an hour per visitor and 300 a day per 
 (`CF_PER_IP_PER_HOUR`, `CF_DAILY_CAP`), and `CF_MAX_TOKENS` caps each model reply. The GitHub Pages
 build points that box at `https://cheap-first.vercel.app/api/ask`.
 
-[Live stats](https://cheap-first.vercel.app/stats) (`/stats`, JSON at `/api/stats?format=json`) count production answers after they are delivered: how many, how often the premium model was used, dollars against always-premium pricing, and real catches. A real catch is a non-blank cheap answer the check scored below that request's pass mark, so the premium model answered. Catches are split by signal: a disagreeing cheap sample, an equation that did not evaluate, or the grader. The page does not keep the question or either answer, so a catch is the check's decision, not a separate proof the cheap answer was wrong. Escalations where Dolphin returned nothing are counted in the escalation rate and shown apart from catches.
+[Live stats](https://cheapfirst.designimp.com/stats) (`/stats`, JSON at `/api/stats?format=json`) count production answers after they are delivered: how many, how often the premium model was used, dollars against always-premium pricing, and real catches. A real catch is a non-blank cheap answer the check scored below that request's pass mark, so the premium model answered. Catches are split by signal: a disagreeing cheap sample, an equation that did not evaluate, or the grader. The page does not keep the question or either answer, so a catch is the check's decision, not a separate proof the cheap answer was wrong. Escalations where Dolphin returned nothing are counted in the escalation rate and shown apart from catches.
 
 The counters use the same Upstash Redis as the other shared limits (`KV_REST_API_URL` and `KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`). The free plan is enough. If prepaid keys are already connected, no further storage is required. Until one of those pairs is set, the page stays empty and records nothing. **Since** is the time of the first recorded answer. Traffic from before that is not backfilled. For an answer Dolphin kept, the premium price is the estimate the API already returns as `savedUsd` (premium rates on the cheap call's tokens), not a second model call. The saving can be negative when an escalation costs more than that.
 
@@ -185,7 +185,7 @@ estimate for cheap answers, and it can be negative for an escalation).
 
 `api/v1/chat/completions.ts` serves Cheap First in the OpenAI chat completions format, paid per answer
 with x402 like `/api/pay`. An app using an OpenAI-style client changes its base URL to
-`https://cheap-first.vercel.app/api/v1` and wraps `fetch` with an x402 client. It supports `messages`
+`https://cheapfirst.designimp.com/api/v1` and wraps `fetch` with an x402 client. It supports `messages`
 (system, user, assistant, up to 6,000 characters in total), `model` (`cheap-first`, `cheap-first-strict`,
 `cheap-first-budget`) and `stream` (the answer arrives as a single chunk, since it is only released after
 the check). Each reply has a `cheap_first` field with who answered, the check score, the cost and the
@@ -196,7 +196,7 @@ saving. `GET /api/v1/models` lists the model names.
 Card payments stay off. With the Upstash env vars set, Rob creates a free key for that API (200 answers unless `answers` says otherwise):
 
 ```bash
-curl -sS -X POST https://cheap-first.vercel.app/api/admin/keys \
+curl -sS -X POST https://cheapfirst.designimp.com/api/admin/keys \
   -H "Authorization: Bearer $CF_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"answers":200,"label":"ada"}'
@@ -215,10 +215,10 @@ npm run trial-key -- --answers 200 --label ada
 Cheap First speaks the [Model Context Protocol](https://modelcontextprotocol.io) over Streamable HTTP, on the same deployment as the rest of the API:
 
 ```
-https://cheap-first.vercel.app/mcp
+https://cheapfirst.designimp.com/mcp
 ```
 
-`https://cheap-first.vercel.app/api/mcp` is the same endpoint. It is stateless: one JSON-RPC message per POST, no session.
+`https://cheapfirst.designimp.com/api/mcp` is the same endpoint. It is stateless: one JSON-RPC message per POST, no session.
 
 | Tool | What you send | What you get back |
 |---|---|---|
@@ -235,7 +235,7 @@ In `~/.cursor/mcp.json` (everywhere) or `.cursor/mcp.json` in a project. Leave `
 {
   "mcpServers": {
     "cheap-first": {
-      "url": "https://cheap-first.vercel.app/mcp",
+      "url": "https://cheapfirst.designimp.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:CHEAP_FIRST_API_KEY}"
       }
@@ -246,7 +246,7 @@ In `~/.cursor/mcp.json` (everywhere) or `.cursor/mcp.json` in a project. Leave `
 
 ### Claude Desktop and Claude Code
 
-In Claude Desktop: Settings → Connectors → Add custom connector, and paste `https://cheap-first.vercel.app/mcp`. Add the bearer header there if you have a prepaid key.
+In Claude Desktop: Settings → Connectors → Add custom connector, and paste `https://cheapfirst.designimp.com/mcp`. Add the bearer header there if you have a prepaid key.
 
 Claude Code, in `.mcp.json`:
 
@@ -255,7 +255,7 @@ Claude Code, in `.mcp.json`:
   "mcpServers": {
     "cheap-first": {
       "type": "http",
-      "url": "https://cheap-first.vercel.app/mcp",
+      "url": "https://cheapfirst.designimp.com/mcp",
       "headers": {
         "Authorization": "Bearer ${CHEAP_FIRST_API_KEY}"
       }
@@ -286,7 +286,7 @@ Claude Code, in `.mcp.json`:
 
 ## Listing in MCP directories
 
-`server.json` is the metadata for the official MCP Registry. `.mcp.json` is the free demo: `https://cheap-first.vercel.app/mcp` and no headers. The registry entry can also offer an optional `Authorization: Bearer cf_...` prepaid key, and an optional `X-Cheap-First-Paid: 1` header that asks for the $0.005 USDC on Base challenge. Leave both empty for the free demo. Its icon is `https://cheap-first.vercel.app/icon.png`, which the site build copies from `brand/icon.png`.
+`server.json` is the metadata for the official MCP Registry. `.mcp.json` is the free demo: `https://cheapfirst.designimp.com/mcp` and no headers. The registry entry can also offer an optional `Authorization: Bearer cf_...` prepaid key, and an optional `X-Cheap-First-Paid: 1` header that asks for the $0.005 USDC on Base challenge. Leave both empty for the free demo. Its icon is `https://cheapfirst.designimp.com/icon.png`, which the site build copies from `brand/icon.png`.
 
 To publish a change, raise `version` in `server.json` and `SERVER_VERSION` in `src/mcp.ts` together (the registry refuses a version it already has), then run these yourself:
 
