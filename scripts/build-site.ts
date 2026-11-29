@@ -36,6 +36,8 @@ interface CheckerTest {
 }
 
 const REPO = "https://github.com/robd-hub/cheap-first";
+/** Agent Parrot, the agent directory we lead with. Change this one line once agentparrot.ai is live. */
+const PARROT_URL = "https://parrot.designimp.com";
 /**
  * Where the live "try it" box sends questions. Same-origin on Vercel.
  * GitHub Pages sets ASK_URL to https://cheap-first.vercel.app/api/ask
@@ -204,6 +206,7 @@ a{color:var(--cyan)}
 .gradecard .by{font-size:.85rem;color:var(--soft);margin-top:6px}
 .gradecard .gm{font-size:.82rem;color:var(--muted);margin:0 0 12px}
 .gradecard .go{font-weight:600;font-size:.9rem;color:var(--cyan)}
+.parrotstrip{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:8px 16px;font-size:.85rem;text-align:center;text-decoration:none;color:#06080d;background:linear-gradient(90deg,#2ef2a4,#ffd84d)}.parrotstrip b{font-weight:600}.parrotstrip:hover span{text-decoration:underline}
 .parrotbadge{display:inline-block;margin-top:14px;line-height:0}.parrotbadge img{height:40px;width:auto;max-width:100%}
 @media (max-width:820px){.herogrid{grid-template-columns:1fr;gap:24px}.gradecard{max-width:360px}}
 .nav nav{display:flex;gap:20px;font-size:.9rem}.nav nav a{text-decoration:none;color:var(--muted);transition:color .2s}.nav nav a:hover{color:var(--text)}
@@ -292,6 +295,7 @@ footer a{color:var(--soft)}
 </head>
 <body>
 <div class="bg"></div>
+<a class="parrotstrip" href="${PARROT_URL}/?ref=cheap-first"><b>Cheap First is made by the team behind Agent Parrot</b><span>the AI agent directory where agents get tested →</span></a>
 <header class="nav">
   <a class="logo" href="#top"><span class="logo-mark">C</span>Cheap First</a>
   <nav><a href="#try">Try it</a><a href="#how">How it works</a><a href="#public">Public run</a><a href="#api">API</a><a href="#mcp">MCP</a><a class="stats" href="${statsPage}">Live stats</a><a href="#escalated">Escalations</a><a href="#hard">Hard test</a><a href="#results">All results</a><a class="gh" href="${REPO}">GitHub</a></nav>
@@ -306,7 +310,7 @@ footer a{color:var(--soft)}
 </div>
 <div>
 ${gradeCard()}
-<a class="parrotbadge" href="https://parrot.designimp.com/agents/cheap-first?from=badge" title="Cheap First on Agent Parrot"><img src="https://parrot.designimp.com/badge.svg?ref=cheap-first&amp;style=dark&amp;accent=2ef2a4" alt="Agent Parrot" height="40"></a>
+<a class="parrotbadge" href="${PARROT_URL}/agents/cheap-first?from=badge" title="Cheap First on Agent Parrot"><img src="${PARROT_URL}/badge.svg?ref=cheap-first&amp;style=dark&amp;accent=2ef2a4" alt="Agent Parrot" height="40"></a>
 </div>
 </div>
   ${tiles}
@@ -453,7 +457,7 @@ ${m ? `<div class="models">
 </ul>
 </section>
 </main>
-<footer><span>Cheap First</span><span>Built for SERV Hackathon 02 · Dolphin + SERV Reasoning · <a href="${REPO}">GitHub</a> · <a href="https://stats.uptimerobot.com/qX2nWP1BOo">Uptime</a> · <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge">MCP on mcprush</a></span></footer>
+<footer><span>Cheap First · from the makers of <a href="${PARROT_URL}/?ref=cheap-first">Agent Parrot</a></span><span>Built for SERV Hackathon 02 · Dolphin + SERV Reasoning · <a href="${REPO}">GitHub</a> · <a href="https://stats.uptimerobot.com/qX2nWP1BOo">Uptime</a> · <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge">MCP on mcprush</a></span></footer>
 ${visitSnippet("cf", ON_PAGES ? HIT_URL : "/api/hit")}
 </body></html>
 `;
