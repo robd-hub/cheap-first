@@ -7,6 +7,11 @@
 </p>
 
 <p align="center">
+  Made by the team behind <a href="https://parrot.designimp.com/?ref=cheap-first-readme"><b>Agent Parrot</b></a>, the AI agent directory where agents get tested.
+  Cheap First took the same Polly Test as every other agent there.
+</p>
+
+<p align="center">
   <b>Frontier quality at cheap-model prices.</b><br>
   Dolphin answers first. SERV Reasoning checks it. A premium model steps in only when the check fails.
 </p>
