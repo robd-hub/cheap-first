@@ -37,7 +37,7 @@ interface CheckerTest {
 
 const REPO = "https://github.com/robd-hub/cheap-first";
 /** Agent Parrot, the agent directory we lead with. Change this one line once agentparrot.ai is live. */
-const PARROT_URL = "https://parrot.designimp.com";
+const PARROT_URL = "https://agentparrot.app";
 /**
  * Where the live "try it" box sends questions. Same-origin on Vercel.
  * GitHub Pages sets ASK_URL to https://cheap-first.vercel.app/api/ask

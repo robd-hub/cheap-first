@@ -1,13 +1,13 @@
 <h1 align="center">Cheap First</h1>
 <p align="center">
-<a href="https://parrot.designimp.com/agents/cheap-first?from=badge"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://parrot.designimp.com/badge.svg?ref=cheap-first&style=dark&accent=2ef2a4">
-  <img src="https://parrot.designimp.com/badge.svg?ref=cheap-first&style=light&accent=0f9f6e" alt="Agent Parrot" height="40">
+<a href="https://agentparrot.app/agents/cheap-first?from=badge"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://agentparrot.app/badge.svg?ref=cheap-first&style=dark&accent=2ef2a4">
+  <img src="https://agentparrot.app/badge.svg?ref=cheap-first&style=light&accent=0f9f6e" alt="Agent Parrot" height="40">
 </picture></a>
 </p>
 
 <p align="center">
-  Made by the team behind <a href="https://parrot.designimp.com/?ref=cheap-first-readme"><b>Agent Parrot</b></a>, the AI agent directory where agents get tested.
+  Made by the team behind <a href="https://agentparrot.app/?ref=cheap-first-readme"><b>Agent Parrot</b></a>, the AI agent directory where agents get tested.
   Cheap First took the same Polly Test as every other agent there.
 </p>
 
