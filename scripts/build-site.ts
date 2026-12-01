@@ -304,8 +304,9 @@ footer a{color:var(--soft)}
 <section class="hero">
 <div class="herogrid"><div>
   <span class="kicker"><span class="pulse"></span>Live · SERV Hackathon 02 · Dolphin track</span>
-  <h1>Frontier quality,<br><span class="grad">cheap-model prices.</span></h1>
+  <h1>Cheap-model prices,<br><span class="grad">most of the time.</span></h1>
   <p class="lede">Most questions don't need a frontier model. Cheap First answers with Dolphin's very cheap model, has SERV Reasoning check the answer, and only pays for a premium model when the check fails.</p>
+${heroClaim()}
   <div class="ctas"><a class="btn primary" href="#try">Try it live</a><a class="btn ghost" href="${statsPage}">Live stats</a><a class="btn ghost" href="#calc">Work out your savings</a><a class="btn ghost" href="#escalated">See the safety net</a></div>
 </div>
 <div>
@@ -560,6 +561,13 @@ function liveSection(): string {
 }
 
 /** Shown from a finished data/public-benchmark.json. An unfinished file is described as not run. */
+/** The public result in the hero, with its limits in the same line (AGENTS.md: never claim "same quality"). */
+function heroClaim(): string {
+  const report = loadPublicReport();
+  if (!report) return "";
+  return `  <p class="lede heroclaim">${esc(report.claim)} It is slower, and the checker did not lift accuracy on that run. <a href="#public">See the public run</a></p>`;
+}
+
 function publicSection(): string {
   const report = loadPublicReport();
   if (!report) {
