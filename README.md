@@ -12,7 +12,8 @@
 </p>
 
 <p align="center">
-  <b>Frontier quality at cheap-model prices.</b><br>
+  <b>Cheap-model prices, most of the time.</b><br>
+  About 95.5% cheaper and 2 points behind the premium model on 300 public questions, and slower. <a href="#public-questions">Details</a><br>
   Dolphin answers first. SERV Reasoning checks it. A premium model steps in only when the check fails.
 </p>
 
