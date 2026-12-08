@@ -4,6 +4,8 @@
   <source media="(prefers-color-scheme: dark)" srcset="https://agentparrot.app/badge.svg?ref=cheap-first&style=dark&accent=2ef2a4">
   <img src="https://agentparrot.app/badge.svg?ref=cheap-first&style=light&accent=0f9f6e" alt="Agent Parrot" height="40">
 </picture></a>
+<br>
+<a href="https://boternity.com/mcp-index/server?name=io.github.robd-hub%2Fcheap-first"><img src="https://boternity.com/mcp-index/badge.svg?name=io.github.robd-hub%2Fcheap-first" alt="MCP Index: independent uptime and handshake check of the Cheap First MCP server"></a>
 </p>
 
 <p align="center">
