@@ -94,9 +94,9 @@ The in-house 143 in `data/results.json` is a different run. The checker scores i
 
 ## Open work
 
-[PR #30](https://github.com/robd-hub/cheap-first/pull/30), branch `cursor/checker-escalation-d10e`, replaces grading for number and multiple-choice questions with sample agreement plus an arithmetic check. Other prompts stay with GPT-6 Luna. That branch does not modify `data/public-benchmark.json`.
+[PR #30](https://github.com/robd-hub/cheap-first/pull/30) is merged: number and multiple-choice questions are checked by sample agreement plus an arithmetic check; other prompts stay with GPT-6 Luna. It did not modify `data/public-benchmark.json`, so the published figures above are from the old checker.
 
-It is waiting on Rob, on that branch, before merge:
+Not run yet (they spend model credits, so only with Rob's OK):
 
 ```bash
 npm run public-tune -- --dry-run
@@ -105,7 +105,7 @@ npm run public-compare -- --dry-run
 npm run public-compare       # writes data/public-compare.json
 ```
 
-Those two scripts are not on `main`. The tuning sample is seed `20261121`, 40 GSM8K and 20 ARC-Challenge, drawn only after every id from the reported 300 is removed. Commit `data/public-tuning.json` and `data/public-compare.json` from those runs. Quote `summary` in the compare file next to its `published` field. Do not hand-write an accuracy figure.
+The tuning sample is seed `20261121`, 40 GSM8K and 20 ARC-Challenge, drawn only after every id from the reported 300 is removed. Commit `data/public-tuning.json` and `data/public-compare.json` from those runs. Quote `summary` in the compare file next to its `published` field. Do not hand-write an accuracy figure.
 
 ## Rules
 
