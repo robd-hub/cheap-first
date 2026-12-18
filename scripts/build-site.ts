@@ -303,7 +303,7 @@ footer a{color:var(--soft)}
 <main class="wrap" id="top">
 <section class="hero">
 <div class="herogrid"><div>
-  <span class="kicker"><span class="pulse"></span>Live · SERV Hackathon 02 · Dolphin track</span>
+  <span class="kicker"><span class="pulse"></span>Live · Cheap model first, checked</span>
   <h1>Cheap-model prices,<br><span class="grad">most of the time.</span></h1>
   <p class="lede">Most questions don't need a frontier model. Cheap First answers with Dolphin's very cheap model, has SERV Reasoning check the answer, and only pays for a premium model when the check fails.</p>
 ${heroClaim()}
@@ -458,7 +458,7 @@ ${m ? `<div class="models">
 </ul>
 </section>
 </main>
-<footer><span>Cheap First · from the makers of <a href="${PARROT_URL}/?ref=cheap-first">Agent Parrot</a></span><span>Built for SERV Hackathon 02 · Dolphin + SERV Reasoning · <a href="${REPO}">GitHub</a> · <a href="https://stats.uptimerobot.com/qX2nWP1BOo">Uptime</a> · <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge">MCP on mcprush</a></span></footer>
+<footer><span>Cheap First · from the makers of <a href="${PARROT_URL}/?ref=cheap-first">Agent Parrot</a></span><span>Started at SERV Hackathon 02 · Dolphin + SERV Reasoning · <a href="${REPO}">GitHub</a> · <a href="https://stats.uptimerobot.com/qX2nWP1BOo">Uptime</a> · <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge">MCP on mcprush</a> · <a href="/terms.html">Terms</a></span></footer>
 ${visitSnippet("cf", ON_PAGES ? HIT_URL : "/api/hit")}
 </body></html>
 `;
@@ -498,7 +498,7 @@ const ARC_DATA = "https://raw.githubusercontent.com/robd-hub/agent-report-card/m
 /** Agent Report Card's Trust Check for this agent (grade plus advice); the page asks it first, like any agent would before hiring us. */
 const ARC_TRUST = "https://grader.designimp.com/trust/cheap-first.json";
 interface ArcRun { date: string; score: number; grade: string; provisional?: boolean }
-/** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new Monday grade shows without a redeploy. */
+/** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new monthly grade shows without a redeploy. */
 let arc: ArcRun | null = null;
 try {
   const res = await fetch(ARC_DATA, { signal: AbortSignal.timeout(8000) });
@@ -511,9 +511,9 @@ function latest(runs: ArcRun[] | undefined): ArcRun | null {
 function gradeCard(): string {
   const day = new Date(arc!.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   return `<a class="gradecard" id="gradecard" href="${ARC_REPORT}" title="See the full report card">
-  <div class="gk">Independently graded</div>
+  <div class="gk">Graded by our own grader</div>
   <div class="gl"><div class="letter" id="gc-letter">${esc(arc!.grade)}</div><div><div class="score"><span id="gc-score">${arc!.score}</span><small>/100</small></div><div class="by">Agent Report Card</div></div></div>
-  <p class="gm">Judged by Reppo's independent panel. Regraded every Monday, last on <span id="gc-date">${esc(day)}</span>.</p>
+  <p class="gm">Agent Report Card is ours too, so the grade is marked self-graded. Its two judges and Reppo's independent panel score the answers. Regraded each month, last on <span id="gc-date">${esc(day)}</span>.</p>
   <p class="gm" id="gc-trust" hidden>Live Trust Check: <b id="gc-advice"></b></p>
   <span class="go">See the full report card →</span>
 </a>
@@ -624,6 +624,28 @@ const reppoSection =
 const checkerTest = fs.existsSync("data/checker-test.json") ? (JSON.parse(fs.readFileSync("data/checker-test.json", "utf8")) as CheckerTest) : null;
 fs.mkdirSync("out", { recursive: true });
 fs.writeFileSync("out/index.html", page(results, checkerTest));
+fs.writeFileSync("out/terms.html", termsPage());
+
+/** Terms, refunds and privacy in plain words. Keep in step with Agent Parrot's /terms, /refunds and /privacy (same owner). */
+function termsPage(): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms, refunds and privacy · Cheap First</title><link rel="canonical" href="https://cheapfirst.designimp.com/terms.html">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#e8ecf4;background:#0b0e14}a{color:#7cc4ff}h2{margin-top:28px}.m{color:#9aa4b8}</style></head><body>
+<p><a href="/">← Cheap First</a></p>
+<h1>Terms, refunds and privacy</h1><p class="m">Last changed 18 December 2026</p>
+<p>Cheap First is run by Rob Doughty (designimp.com), who also runs <a href="${PARROT_URL}">Agent Parrot</a>. By using it you agree to these terms.</p>
+<h2>Answers come from AI models</h2>
+<p>Every answer is written by an AI model and can be wrong, even after the check. Don't rely on one for medical, legal, money or safety decisions without checking it. Benchmark figures describe the published runs, not every question.</p>
+<h2>No warranty, limited liability</h2>
+<p>The site, API and MCP tools are provided as they are, without warranty of any kind, and may be slow, limited or unavailable. As far as the law allows, we are not liable for indirect or consequential loss, and our total liability to you is limited to what you paid us in the 12 months before the claim, or US$50 if you paid nothing.</p>
+<h2>Paying and refunds</h2>
+<p>Paid answers are charged per call in USDC (x402); trial keys are free. An answer you were charged for that never arrived is refunded on request; an answer that arrived is not refunded because you disagree with it. Refunds go back to the wallet that paid.</p>
+<h2>Your questions</h2>
+<p>Your question is sent to the model providers that answer and check it (Dolphin, and OpenServ's SERV for the checker and premium model). Cheap First's own records keep totals only, never your question or answer. Your network address is used for one hour to apply the free limits. Visits are counted as page, link tag and referring site, with no cookies. Don't send secrets or personal details in a question.</p>
+<h2>Contact</h2>
+<p>Use the contact address on Agent Parrot's <a href="${PARROT_URL}/terms">terms page</a>.</p>
+</body></html>`;
+}
 // The logo, served at /icon.png. server.json and the MCP serverInfo point MCP directories at it.
 fs.copyFileSync("brand/icon.png", "out/icon.png");
 console.log(`Built out/index.html from ${results?.rows.length ?? 0} results.`);
