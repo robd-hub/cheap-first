@@ -303,7 +303,7 @@ footer a{color:var(--soft)}
 <main class="wrap" id="top">
 <section class="hero">
 <div class="herogrid"><div>
-  <span class="kicker"><span class="pulse"></span>Live · SERV Hackathon 02 · Dolphin track</span>
+  <span class="kicker"><span class="pulse"></span>Live · Cheap model first, checked</span>
   <h1>Cheap-model prices,<br><span class="grad">most of the time.</span></h1>
   <p class="lede">Most questions don't need a frontier model. Cheap First answers with Dolphin's very cheap model, has SERV Reasoning check the answer, and only pays for a premium model when the check fails.</p>
 ${heroClaim()}
@@ -458,7 +458,7 @@ ${m ? `<div class="models">
 </ul>
 </section>
 </main>
-<footer><span>Cheap First · from the makers of <a href="${PARROT_URL}/?ref=cheap-first">Agent Parrot</a></span><span>Built for SERV Hackathon 02 · Dolphin + SERV Reasoning · <a href="${REPO}">GitHub</a> · <a href="https://stats.uptimerobot.com/qX2nWP1BOo">Uptime</a> · <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge">MCP on mcprush</a></span></footer>
+<footer><span>Cheap First · from the makers of <a href="${PARROT_URL}/?ref=cheap-first">Agent Parrot</a></span><span>Started at SERV Hackathon 02 · Dolphin + SERV Reasoning · <a href="${REPO}">GitHub</a> · <a href="https://stats.uptimerobot.com/qX2nWP1BOo">Uptime</a> · <a href="https://mcprush.com/to/cheap-first-mcp?ref=badge">MCP on mcprush</a></span></footer>
 ${visitSnippet("cf", ON_PAGES ? HIT_URL : "/api/hit")}
 </body></html>
 `;
@@ -498,7 +498,7 @@ const ARC_DATA = "https://raw.githubusercontent.com/robd-hub/agent-report-card/m
 /** Agent Report Card's Trust Check for this agent (grade plus advice); the page asks it first, like any agent would before hiring us. */
 const ARC_TRUST = "https://grader.designimp.com/trust/cheap-first.json";
 interface ArcRun { date: string; score: number; grade: string; provisional?: boolean }
-/** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new Monday grade shows without a redeploy. */
+/** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new monthly grade shows without a redeploy. */
 let arc: ArcRun | null = null;
 try {
   const res = await fetch(ARC_DATA, { signal: AbortSignal.timeout(8000) });
@@ -511,9 +511,9 @@ function latest(runs: ArcRun[] | undefined): ArcRun | null {
 function gradeCard(): string {
   const day = new Date(arc!.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   return `<a class="gradecard" id="gradecard" href="${ARC_REPORT}" title="See the full report card">
-  <div class="gk">Independently graded</div>
+  <div class="gk">Graded by our own grader</div>
   <div class="gl"><div class="letter" id="gc-letter">${esc(arc!.grade)}</div><div><div class="score"><span id="gc-score">${arc!.score}</span><small>/100</small></div><div class="by">Agent Report Card</div></div></div>
-  <p class="gm">Judged by Reppo's independent panel. Regraded every Monday, last on <span id="gc-date">${esc(day)}</span>.</p>
+  <p class="gm">Agent Report Card is ours too, so the grade is marked self-graded. Its two judges and Reppo's independent panel score the answers. Regraded each month, last on <span id="gc-date">${esc(day)}</span>.</p>
   <p class="gm" id="gc-trust" hidden>Live Trust Check: <b id="gc-advice"></b></p>
   <span class="go">See the full report card →</span>
 </a>
