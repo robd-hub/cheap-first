@@ -1,6 +1,10 @@
 # Handover
 
-Current as of 24 Nov 2026. `main` is `c08a562` ([PR #42](https://github.com/robd-hub/cheap-first/pull/42)). There was no handover file in the repo. `AGENTS.md` is the agent source of truth; its "Open work" section is stale (see [Known gaps](#known-gaps)).
+Current as of 18 Dec 2026. `AGENTS.md` is the agent source of truth. Latest audit of Cheap First, the grader and Agent Parrot: https://claude.ai/artifact/2YLk4PjYtdXgnoRgPMAwbF
+
+- **Grade:** A 99 from Agent Report Card (15 Dec 2026, full ten-task test). The grader is ours too, so the grade is marked self-graded. It is regraded on the 1st of each month (grader workflow "Monthly self-grade"), through `/api/ask`; the free demo limits were raised to 60 an hour per IP and 600 a day (`CF_PER_IP_PER_HOUR`, `CF_DAILY_CAP`) so a regrade isn't cut off. On Agent Parrot it is shown in the Pecking Order without a place and never as the best agent for a job.
+- **Uptime:** the grader repo's "Uptime watch" workflow checks https://cheapfirst.designimp.com every 10 minutes and opens an `uptime` issue there when it is down. The footer also links Rob's UptimeRobot page.
+- **Terms:** `/terms.html` (written by `scripts/build-site.ts`): answers can be wrong, no warranty, refunds for a charged answer that never arrived, where questions go.
 
 ## What Cheap First is
 
@@ -34,7 +38,7 @@ Since [PR #30](https://github.com/robd-hub/cheap-first/pull/30) (merged): a numb
 
 ## Endpoints
 
-Vercel Hobby allows 12 serverless functions. `api/` is already at 12 (`ask`, `discovery`, `key`, `mcp`, `near`, `openapi`, `openserv`, `pay`, `stats`, `v1/chat/completions`, `v1/models`, `verify`). Do not add a thirteenth file there. Extra paths are rewrites in `vercel.json`.
+Vercel Hobby allows 12 serverless functions, and `api/` is at 12. The team moved to Vercel Pro on 30 Nov 2026, which lifts that cap, but keep to 12 unless Rob agrees, since the project may move back (`ask`, `discovery`, `key`, `mcp`, `near`, `openapi`, `openserv`, `pay`, `stats`, `v1/chat/completions`, `v1/models`, `verify`). Do not add a thirteenth file there. Extra paths are rewrites in `vercel.json`.
 
 | Path | What it does |
 |---|---|
@@ -135,15 +139,14 @@ The in-house 143 (`data/results.json`, about 80% cheaper) and the hard 97 (`docs
 - **Streaming is one chunk.** `stream: true` is accepted. The answer is held until the check finishes, then sent as one SSE content chunk, a stop chunk, and `[DONE]`. It is not token streaming.
 - **Text only.** Content parts keep `type: "text"`. Images and other parts are dropped. `temperature`, tools, and other OpenAI parameters are ignored.
 - **Homepage SDK snippet for a trial key is not on the page.** Both live homepages already show an x402 OpenAI example under "Use it in your app" (`baseURL` `https://cheapfirst.designimp.com/api/v1`, `apiKey` `"x402"`, `fetch` wrapped with `x402-fetch`). They do not show `apiKey: "cf_..."`. That example exists only in the Stripe success HTML in `api/key.ts`, and Stripe is off, so a developer with a trial key does not see it on the homepage or in the README.
-- **PR #30 results are not published.** The check is on `main`, and `npm run public-tune` and `npm run public-compare` are in `package.json`. `data/public-tuning.json` and `data/public-compare.json` are not in the repo. Those runs have not been done. `AGENTS.md` still says PR #30 is unmerged and that the scripts are not on `main`.
+- **PR #30 results are not published.** The check is on `main`, and `npm run public-tune` and `npm run public-compare` are in `package.json`. `data/public-tuning.json` and `data/public-compare.json` are not in the repo. Those runs have not been done (they cost model calls, so ask Rob first).
 
 ## Next steps
 
 1. With `DOLPHIN_API_KEY` and `SERV_API_KEY` exported, run `npm run public-tune` (seed `20261121`, 40 GSM8K and 20 ARC-Challenge, drawn only after every id from the reported 300 is removed) and then `npm run public-compare` (reuses cached cheap and premium answers; does not modify `data/public-benchmark.json`). Commit only `data/public-tuning.json` and `data/public-compare.json`. Quote `summary` next to `published`. Do not hand-write an accuracy figure. If the tuning grid is a poor trade, change `SCORE` in `src/checkSignals.ts` and rescore with `npm run public-compare -- --rescore`. Do not pick that number from the reported 300.
 2. Add a homepage (and README) OpenAI snippet that uses a trial `cf_` key as `apiKey`, and say in the same place that streaming is one chunk and input is text only.
-3. Bring the "Open work" section of `AGENTS.md` in line with `main`.
-4. Leave Stripe off unless Rob asks for card payments.
-5. [PR #41](https://github.com/robd-hub/cheap-first/pull/41) (Cheap First Local, on-device Gemini) is an open draft. It is not on `main`.
+3. Leave Stripe off unless Rob asks for card payments.
+4. Cheap First Local ([PR #41](https://github.com/robd-hub/cheap-first/pull/41), on-device Gemini, `hybrid/`) is merged; the #BuildHybridAI hackathon closed 30 Nov 2026.
 
 ## Working in the repo
 
