@@ -498,7 +498,7 @@ const ARC_DATA = "https://raw.githubusercontent.com/robd-hub/agent-report-card/m
 /** Agent Report Card's Trust Check for this agent (grade plus advice); the page asks it first, like any agent would before hiring us. */
 const ARC_TRUST = "https://grader.designimp.com/trust/cheap-first.json";
 interface ArcRun { date: string; score: number; grade: string; provisional?: boolean }
-/** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new monthly grade shows without a redeploy. */
+/** Latest Agent Report Card grade, read at build time; the page refreshes it in the browser so a new grade shows without a redeploy. */
 let arc: ArcRun | null = null;
 try {
   const res = await fetch(ARC_DATA, { signal: AbortSignal.timeout(8000) });
@@ -513,7 +513,7 @@ function gradeCard(): string {
   return `<a class="gradecard" id="gradecard" href="${ARC_REPORT}" title="See the full report card">
   <div class="gk">Graded by our own grader</div>
   <div class="gl"><div class="letter" id="gc-letter">${esc(arc!.grade)}</div><div><div class="score"><span id="gc-score">${arc!.score}</span><small>/100</small></div><div class="by">Agent Report Card</div></div></div>
-  <p class="gm">Agent Report Card is ours too, so the grade is marked self-graded. Its two judges and Reppo's independent panel score the answers. Regraded each month, last on <span id="gc-date">${esc(day)}</span>.</p>
+  <p class="gm">Agent Report Card is ours too, so the grade is marked self-graded. Its two judges and Reppo's independent panel score the answers. Last graded on <span id="gc-date">${esc(day)}</span>.</p>
   <p class="gm" id="gc-trust" hidden>Live Trust Check: <b id="gc-advice"></b></p>
   <span class="go">See the full report card →</span>
 </a>
