@@ -100,6 +100,7 @@ Names only. Values live in Vercel or a gitignored `.env`. The list is `.env.exam
 | `CF_MAX_TOKENS` | 16000 | Reply length cap for each model call. |
 | `CF_CHEAP_REASONING` | `low` | Cheap-model thinking. `default` sends nothing. |
 | `CF_CHEAP_HEDGE_MS` | 8000 | Second cheap request if the first has not answered. `0` turns it off. |
+| `CF_CHEAP_LIMIT_MS` | 15000 | Give up on Dolphin after this long and use the premium model, if its daily budget has room. `0` turns it off. |
 
 Model keys: `DOLPHIN_API_KEY`, `SERV_API_KEY`. Admin: `CF_ADMIN_TOKEN`. Store: the KV or Upstash pair above. Without the store, `/stats` stays empty and keys refuse to work.
 

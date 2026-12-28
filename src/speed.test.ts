@@ -92,6 +92,45 @@ test("a stalled cheap answer is replaced by the second copy, and ms counts the w
   assert.ok(r.cheap.ms < 1000);
 });
 
+const slowModels = (): Models => {
+  const spec = (model: string, provider: "dolphin" | "serv"): ModelSpec => ({ label: model, provider, model, inputPerM: 1, outputPerM: 1 });
+  return { cheap: spec("cheap", "dolphin"), checker: spec("checker", "serv"), premium: spec("premium", "serv") };
+};
+/** The cheap model answers after `cheapMs`, an extra sample after `sampleMs`, premium at once. */
+const slowComplete = (cheapMs: number, sampleMs = cheapMs): ModelComplete => async (model, _messages, _max, temperature) => {
+  if (model.model === "cheap") await sleep(temperature === undefined ? cheapMs : sampleMs);
+  return { text: `${model.model} answer`, inputTokens: 1, outputTokens: 1, costUsd: 0.00001, ms: 1 };
+};
+const passes = async () => ({ score: 100, reason: "fine", call: { text: "", inputTokens: 0, outputTokens: 0, costUsd: 0, ms: 1 }, signal: "grader" as const });
+
+test("a cheap answer that misses the time limit goes to the premium model", async () => {
+  const started = Date.now();
+  const r = await cheapFirst("Write a haiku about rain.", slowModels(), undefined, { complete: slowComplete(600), hedgeAfterMs: 20, cheapLimitMs: 60, grade: passes });
+  assert.equal(r.answeredBy, "premium");
+  assert.equal(r.check.signal, "blank");
+  assert.match(r.check.reason, /too long/);
+  assert.ok(Date.now() - started < 400, `took ${Date.now() - started} ms`);
+});
+
+test("with no premium budget left, a slow cheap answer is waited for", async () => {
+  const r = await cheapFirst("Write a haiku about rain.", slowModels(), undefined, { complete: slowComplete(150), hedgeAfterMs: 0, cheapLimitMs: 40, canEscalate: () => false, grade: passes });
+  assert.equal(r.answeredBy, "cheap");
+  assert.equal(r.answer, "cheap answer");
+});
+
+test("the benchmarks have no time limit, so a slow spell still shows", async () => {
+  const r = await cheapFirst("Write a haiku about rain.", slowModels(), undefined, { complete: slowComplete(120), hedgeAfterMs: 0, cheapLimitMs: 30, fallbackOnCheapError: false, grade: passes });
+  assert.equal(r.answeredBy, "cheap");
+});
+
+test("a slow extra sample is dropped at the time limit and the grader checks instead", async () => {
+  const started = Date.now();
+  const r = await cheapFirst("Which is a fruit?\nA. Apple\nB. Chair", slowModels(), undefined, { complete: slowComplete(5, 600), hedgeAfterMs: 0, cheapLimitMs: 60, grade: passes });
+  assert.equal(r.answeredBy, "cheap");
+  assert.equal(r.check.signal, "grader");
+  assert.ok(Date.now() - started < 400, `took ${Date.now() - started} ms`);
+});
+
 test("Dolphin's busy 429 is retried within a second, not after its 10-second retry-after", async (t) => {
   const saved = process.env.DOLPHIN_API_KEY;
   process.env.DOLPHIN_API_KEY = "test-key";
