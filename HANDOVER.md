@@ -2,7 +2,7 @@
 
 Current as of 18 Dec 2026. `AGENTS.md` is the agent source of truth. Latest audit of Cheap First, the grader and Agent Parrot: https://claude.ai/artifact/2YLk4PjYtdXgnoRgPMAwbF
 
-- **Grade:** A 99 from Agent Report Card (15 Dec 2026, full ten-task test). The grader is ours too, so the grade is marked self-graded. It is regraded on the 1st of each month (grader workflow "Monthly self-grade"), through `/api/ask`; the free demo limits were raised to 60 an hour per IP and 600 a day (`CF_PER_IP_PER_HOUR`, `CF_DAILY_CAP`) so a regrade isn't cut off. On Agent Parrot it is shown in the Pecking Order without a place and never as the best agent for a job.
+- **Grade:** A 99 from Agent Report Card (15 Dec 2026, full ten-task test). The grader is ours too, so the grade is marked self-graded. It is regraded only when someone starts the grader workflow "Self-grade (by hand)" (its monthly timer was stopped on 28 Dec 2026), through `/api/ask`; the free demo limits were raised to 60 an hour per IP and 600 a day (`CF_PER_IP_PER_HOUR`, `CF_DAILY_CAP`) so a regrade isn't cut off. On Agent Parrot it is shown in the Pecking Order without a place and never as the best agent for a job.
 - **Uptime:** the grader repo's "Uptime watch" workflow checks https://cheapfirst.designimp.com every 10 minutes and opens an `uptime` issue there when it is down. The footer also links Rob's UptimeRobot page.
 - **Terms:** `/terms.html` (written by `scripts/build-site.ts`): answers can be wrong, no warranty, refunds for a charged answer that never arrived, where questions go.
 
