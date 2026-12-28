@@ -181,7 +181,8 @@ escalation cost $0.19), so both endpoints:
 - stop escalating once a server instance has spent its daily premium budget
   (`CF_PAID_PREMIUM_BUDGET_USD`, default $2; `CF_DEMO_PREMIUM_BUDGET_USD`, default $1). A paid
   request that would need the premium model after that gets a 503 and is never charged,
-- go straight to the premium model when Dolphin errors out or returns a blank answer, instead of failing
+- go straight to the premium model when Dolphin errors out, returns a blank answer or takes over 15 seconds
+  (`CF_CHEAP_LIMIT_MS`; with no premium budget left, they wait for Dolphin instead), instead of failing
   or paying to check an empty reply. The benchmark keeps outages visible and does not fall back.
 
 The paid endpoint accepts questions of up to 2,000 characters, and an optional `mode`:

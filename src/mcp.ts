@@ -82,7 +82,7 @@ const askOutputSchema = {
     model: { type: "string", description: "Label of the model that produced the answer." },
     mode: { type: "string", enum: ["strict", "balanced", "budget"] },
     checkReason: { type: "string", description: "Why the check passed or failed, in one line." },
-    checkSignal: { type: "string", enum: ["agreement", "arithmetic", "grader", "blank"], description: "agreement: extra cheap samples. arithmetic: an equation did not evaluate. grader: the language-model grade. blank: Dolphin returned nothing." },
+    checkSignal: { type: "string", enum: ["agreement", "arithmetic", "grader", "blank"], description: "agreement: extra cheap samples. arithmetic: an equation did not evaluate. grader: the language-model grade. blank: Dolphin returned nothing or took too long." },
     tier: { type: "string", enum: ["free", "paid"] },
     paidUsd: { type: "number", description: "What the caller paid, on the paid tier." },
     creditsLeft: { type: "number", description: "Prepaid answers left on the key, when one was used." },

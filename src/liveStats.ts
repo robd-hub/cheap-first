@@ -320,7 +320,7 @@ export function renderStatsPage(snapshot: LiveSnapshot): string {
     </div>
     <div class="split">
       <p>Spent <b>${formatUsd(snapshot.costUsd)}</b> · always-premium pricing <b>${formatUsd(snapshot.premiumOnlyUsd)}</b></p>
-      <p>${snapshot.blankEscalations.toLocaleString("en-US")} escalations happened because Dolphin returned nothing. Those are included in the escalation rate and are not counted as real catches.</p>
+      <p>${snapshot.blankEscalations.toLocaleString("en-US")} escalations happened because Dolphin returned nothing or took too long. Those are included in the escalation rate and are not counted as real catches.</p>
       <p>Of the real catches, ${snapshot.catchAgreement.toLocaleString("en-US")} were a disagreeing cheap sample, ${snapshot.catchArithmetic.toLocaleString("en-US")} were an equation that did not evaluate, and ${snapshot.catchGrader.toLocaleString("en-US")} were the grader scoring below the pass mark.</p>
     </div>
     ${sourcesTable(snapshot)}`

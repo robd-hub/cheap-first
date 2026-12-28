@@ -108,6 +108,27 @@ export function prewarmModels(): void {
 export const CHEAP_HEDGE_MS = Number(process.env.CF_CHEAP_HEDGE_MS ?? 8000);
 
 /**
+ * How long to wait for the cheap model in all. After this the question goes
+ * straight to the premium model, as it does when the cheap model errors out.
+ * Dolphin has taken 80 to 96 seconds on a one-line question (28 Dec 2026),
+ * and some callers give up after 60. 0 turns it off. It only applies where
+ * falling back is allowed, so the benchmarks still wait and show slow spells.
+ */
+export const CHEAP_LIMIT_MS = Number(process.env.CF_CHEAP_LIMIT_MS ?? 15_000);
+
+const LATE = Symbol("late");
+
+/** `promise`, or LATE if it hasn't settled within `ms`. */
+async function within<T>(promise: Promise<T>, ms: number): Promise<T | typeof LATE> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([promise, new Promise<typeof LATE>((resolve) => (timer = setTimeout(() => resolve(LATE), ms)))]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * Runs `call`, and if it hasn't settled after `afterMs`, runs it again and
  * takes whichever succeeds first. Fails only when every started copy failed.
  * An early failure (before the second copy starts) fails straight away, so
@@ -196,6 +217,8 @@ export interface CheapFirstOptions {
   passMark?: number;
   /** Send a second cheap request after this many ms without an answer. Defaults to CHEAP_HEDGE_MS. */
   hedgeAfterMs?: number;
+  /** Give up on the cheap model after this many ms. Defaults to CHEAP_LIMIT_MS. */
+  cheapLimitMs?: number;
   /** Test seam. Defaults to the real model client. */
   complete?: ModelComplete;
   /** Test seam. Defaults to checkAnswer. */
@@ -271,7 +294,8 @@ async function oneAudit(complete: ModelComplete, spec: ModelSpec, asked: string)
  * messages); the answer replies to its last user message.
  */
 export async function cheapFirst(input: string | ChatMessage[], models: Models, criteria?: string, options: CheapFirstOptions = {}): Promise<CheapFirstResult> {
-  const { premiumMaxTokens, fallbackOnCheapError = true, canEscalate = () => true, passMark = PASS_MARK, grade = checkAnswer, hedgeAfterMs = CHEAP_HEDGE_MS } = options;
+  const { premiumMaxTokens, fallbackOnCheapError = true, canEscalate = () => true, passMark = PASS_MARK, grade = checkAnswer, hedgeAfterMs = CHEAP_HEDGE_MS, cheapLimitMs = CHEAP_LIMIT_MS } = options;
+  const limited = fallbackOnCheapError && cheapLimitMs > 0;
   const complete: ModelComplete = options.complete ?? ((spec, messages, maxTokens, temperature) => chatMessages(spec, messages, maxTokens, temperature));
   const messages = withSystem(typeof input === "string" ? [{ role: "user", content: input }] : input);
   const prompt = typeof input === "string" ? input : transcript(input);
@@ -285,19 +309,36 @@ export async function cheapFirst(input: string | ChatMessage[], models: Models, 
     : Promise.resolve([]);
 
   let cheap: CallResult;
+  let late = false;
   try {
     const cheapStarted = Date.now();
-    cheap = await hedged(() => complete(models.cheap, messages), hedgeAfterMs);
+    const answer = hedged(() => complete(models.cheap, messages), hedgeAfterMs);
+    const first = limited ? await within(answer, cheapLimitMs) : await answer;
+    if (first !== LATE) {
+      cheap = first;
+    } else if (await canEscalate()) {
+      late = true;
+      answer.catch(() => {}); // Nobody is waiting for it any more.
+      console.error(`Cheap model took over ${cheapLimitMs} ms, escalating`);
+      cheap = { ...NO_CALL };
+    } else {
+      // No premium budget left: a slow cheap answer is better than none.
+      cheap = await answer;
+    }
     // With a second copy, the wait is from the first request, not from the copy that won.
     cheap = { ...cheap, ms: Math.max(cheap.ms, Date.now() - cheapStarted) };
   } catch (e) {
-    await auditPromise;
-    if (!fallbackOnCheapError) throw e;
+    if (!fallbackOnCheapError) {
+      await auditPromise;
+      throw e;
+    }
     console.error(`Cheap model failed, escalating: ${(e as Error).message}`);
     cheap = { ...NO_CALL };
   }
 
-  const settled = await auditPromise;
+  // Extra samples that miss the same deadline are dropped, and the grader checks the answer instead.
+  const samples = limited ? await within(auditPromise, Math.max(0, cheapLimitMs - (Date.now() - started))) : await auditPromise;
+  const settled = samples === LATE ? [] : samples;
   const audits = settled.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
   if (sampleCheck && settled.some((result) => result.status === "rejected")) {
     const reason = settled.find((result) => result.status === "rejected") as PromiseRejectedResult | undefined;
@@ -310,7 +351,9 @@ export async function cheapFirst(input: string | ChatMessage[], models: Models, 
     // A blank answer (or a cheap-model outage) can't pass. The extra samples may already have been paid for.
     check = {
       score: 0,
-      reason: "The cheap model gave no answer, so it went straight to the premium model.",
+      reason: late
+        ? "The cheap model took too long, so it went straight to the premium model."
+        : "The cheap model gave no answer, so it went straight to the premium model.",
       call: sumCalls(audits, Math.max(0, elapsed - cheap.ms)),
       signal: "blank",
     };
