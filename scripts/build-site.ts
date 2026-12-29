@@ -561,7 +561,7 @@ function liveSection(): string {
 }
 
 /** Shown from a finished data/public-benchmark.json. An unfinished file is described as not run. */
-/** The public result in the hero, with its limits in the same line (AGENTS.md: never claim "same quality"). */
+/** The public result in the hero, with its limits in the same line (CLAUDE.md: never claim "same quality"). */
 function heroClaim(): string {
   const report = loadPublicReport();
   if (!report) return "";
