@@ -6,7 +6,7 @@
 
 Cheap First answers with a cheap model, checks that answer, and calls a frontier model only when the check fails. The aim is best in class, improved continuously, and eventually commercial. Rob Doughty ([robd-hub](https://github.com/robd-hub)) built it for OpenServ SERV Hackathon 02.
 
-Quote the saving and the accuracy gap together. On the published public run that is about 95.5% cheaper and 2 points behind the premium model. Never write "same quality": `src/publicReport.test.ts` and `src/mcp.test.ts` reject that phrase in the public summary.
+On the published public run Cheap First is about 95.5% cheaper and 2 points behind the premium model. Never write "same quality": `src/publicReport.test.ts` and `src/mcp.test.ts` reject that phrase in the public summary.
 
 ## How a question is answered
 
@@ -88,7 +88,7 @@ From `summary`:
 - Latency, milliseconds: Cheap First mean 12665 and median 6108; premium mean 2722 and median 2673. Shown as mean 12.7s vs 2.7s and median 6.1s vs 2.7s.
 - GSM8K: Cheap First 194/200, premium 198/200. ARC-Challenge: 94/100 and 96/100.
 
-State the limits with the saving. Cheap First is slower, 2 points behind the premium model (96.0% vs 98.0%), and it scored the same as the cheap model alone: the checker made 0 real catches, let 11 wrong cheap answers through, and 4 of the 5 escalations were false alarms. One escalation was still wrong.
+What the run showed: Cheap First is slower, 2 points behind the premium model (96.0% vs 98.0%), and it scored the same as the cheap model alone: the checker made 0 real catches, let 11 wrong cheap answers through, and 4 of the 5 escalations were false alarms. One escalation was still wrong.
 
 The in-house 143 in `data/results.json` is a different run. The checker scores it, and on some questions it sees a written guide. Do not quote those figures as the public result.
 
@@ -114,7 +114,7 @@ The tuning sample is seed `20261121`, 40 GSM8K and 20 ARC-Challenge, drawn only 
 ## Rules
 
 - Never claim "same quality".
-- State the limits in the same breath as a saving: slower, behind on this sample, and what the checker missed.
+- Rob decides caveats. State facts only; if you think a limit needs saying, tell Rob where and in what words, and leave it out until he says yes.
 - Published numbers come from the generated JSON. Use `src/publicReport.ts` when a display string is required.
 - A tuning set must never overlap the reported 300 (seed `20261120`).
 - Never commit secrets. `.env` is gitignored. Names are listed in `.env.example`.
