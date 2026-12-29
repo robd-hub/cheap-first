@@ -1,6 +1,6 @@
 # Handover
 
-Current as of 18 Dec 2026. `AGENTS.md` is the agent source of truth. Latest audit of Cheap First, the grader and Agent Parrot: https://claude.ai/artifact/2YLk4PjYtdXgnoRgPMAwbF
+Current as of 18 Dec 2026. `AGENTS.md` is the short version for agents and `CLAUDE.md` the full guide. Latest audit of Cheap First, the grader and Agent Parrot: https://claude.ai/artifact/2YLk4PjYtdXgnoRgPMAwbF
 
 - **Grade:** A 99 from Agent Report Card (15 Dec 2026, full ten-task test). The grader is ours too, so the grade is marked self-graded. It is regraded only when someone starts the grader workflow "Self-grade (by hand)" (its monthly timer was stopped on 28 Dec 2026), through `/api/ask`; the free demo limits were raised to 60 an hour per IP and 600 a day (`CF_PER_IP_PER_HOUR`, `CF_DAILY_CAP`) so a regrade isn't cut off. On Agent Parrot it is shown in the Pecking Order without a place and never as the best agent for a job.
 - **Uptime:** the grader repo's "Uptime watch" workflow checks https://cheapfirst.designimp.com every 10 minutes and opens an `uptime` issue there when it is down. The footer also links Rob's UptimeRobot page.
@@ -10,7 +10,7 @@ Current as of 18 Dec 2026. `AGENTS.md` is the agent source of truth. Latest audi
 
 Cheap First answers with a cheap model, checks that answer, and calls a frontier model only when the check fails. Rob Doughty ([robd-hub](https://github.com/robd-hub)) built it for OpenServ SERV Hackathon 02. The aim is best in class, improved continuously, and eventually commercial.
 
-The loop is `src/cheapFirst.ts`. API calls are `src/models.ts`. Quote a saving with the accuracy gap and the speed. On the published public run that is about **95.5% cheaper** and **2 points behind** the premium model (96.0% vs 98.0%), and slower (median 6.1s vs 2.7s). Never write "same quality".
+The loop is `src/cheapFirst.ts`. API calls are `src/models.ts`. On the published public run it is about **95.5% cheaper** and **2 points behind** the premium model (96.0% vs 98.0%), and slower (median 6.1s vs 2.7s). Never write "same quality".
 
 ## Live URLs
 
